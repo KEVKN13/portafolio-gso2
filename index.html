@@ -7,14 +7,16 @@
 <title>Portafolio Virtual de Evidencias de Aprendizaje — Gestión de Sistemas Operativos II</title>
 <style>
   :root{
-    --ink:#10202b;
-    --muted:#5b6b78;
-    --line:#dde5ec;
-    --paper:#ffffff;
-    --bg:#f4f7f9;
-    --accent:#0d7a6f;
-    --accent-soft:#e6f4f2;
-    --warn:#b45309;
+    --ink:#2b3a33;
+    --muted:#5f7367;
+    --line:#cfe0d5;
+    --paper:#f8fbf7;
+    --bg:#e7efe9;
+    --accent:#2f6b57;
+    --accent-soft:#dcebe2;
+    --gold:#b5892f;
+    --gold-soft:#f3e9d2;
+    --warn:#9a5b12;
     --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     --radius:14px;
   }
@@ -35,7 +37,7 @@
   /* ---- barra superior ---- */
   .topbar{
     position:sticky;top:0;z-index:10;
-    background:rgba(255,255,255,.92);
+    background:rgba(248,251,247,.94);
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
@@ -44,17 +46,17 @@
     display:flex;gap:16px;align-items:center;flex-wrap:wrap;
   }
   .brand{font-weight:700;font-size:.9rem;letter-spacing:.02em;color:var(--ink);text-decoration:none}
-  .brand span{color:var(--accent)}
+  .brand span{color:var(--gold)}
   nav{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}
   nav a{
     text-decoration:none;color:var(--muted);
     padding:4px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
   }
-  nav a:hover{background:var(--accent-soft);color:var(--accent);border-color:#bfe3de}
+  nav a:hover{background:var(--accent-soft);color:var(--accent);border-color:#c3d5ea}
 
   /* ---- portada ---- */
   .portada{
-    background:linear-gradient(180deg,#ffffff 0%,#fbfdfd 100%);
+    background:linear-gradient(180deg,#f8fbf7 0%,#eff7f1 100%);
     border-bottom:1px solid var(--line);
     padding:24px 0 34px;
   }
@@ -87,6 +89,10 @@
     color:var(--accent);font-weight:700;margin:0 0 14px;
   }
   .portada h1{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;margin-bottom:.15em}
+  .portada h1::after{
+    content:"";display:block;width:64px;height:4px;
+    background:var(--gold);border-radius:2px;margin-top:16px
+  }
   .portada .asignatura{font-size:1.05rem;color:var(--muted);margin-bottom:26px}
   .ficha{
     display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
@@ -105,7 +111,7 @@
     padding-bottom:10px;border-bottom:2px solid var(--accent);margin-bottom:22px;
   }
   .sec-title h2{margin:0;font-size:1.42rem;letter-spacing:-.01em}
-  .sec-title .num{font-family:var(--mono);font-size:.78rem;color:var(--accent);font-weight:700}
+  .sec-title .num{font-family:var(--mono);font-size:.78rem;color:var(--gold);font-weight:700}
   .modulo-desc{color:var(--muted);max-width:74ch;margin-bottom:24px}
 
   /* ---- actividad ---- */
@@ -124,7 +130,7 @@
     background:var(--accent-soft);color:var(--accent);font-weight:700;
     padding:3px 9px;border-radius:999px;
   }
-  .pill.fecha{background:#eef2f6;color:var(--muted)}
+  .pill.fecha{background:#e2ece5;color:var(--muted)}
   .act-head h3{font-size:1.1rem;margin:0}
 
   .bloque{margin-bottom:20px}
@@ -136,7 +142,7 @@
   .tag{
     display:inline-grid;place-items:center;
     width:20px;height:20px;flex:0 0 20px;
-    background:var(--ink);color:#fff;border-radius:6px;
+    background:var(--accent);color:#fff;border-radius:6px;
     font-family:var(--mono);font-size:.72rem;font-weight:700;
     text-transform:none;letter-spacing:0;
   }
@@ -148,15 +154,15 @@
     justify-content:center;gap:14px;margin-bottom:22px;
   }
   .capturas figure{
-    margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fafcfd;
+    margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);
     display:flex;flex-direction:column;
   }
   .capturas img{
     display:block;width:100%;height:230px;object-fit:contain;
-    background:#f0f4f7;cursor:zoom-in;
+    background:#e9f2ec;cursor:zoom-in;
   }
   .capturas figcaption{
-    font-size:.8rem;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line);background:#fff;
+    font-size:.8rem;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line);background:var(--paper);
     flex:1;display:flex;align-items:center;
   }
   .img-error{
@@ -167,10 +173,10 @@
   .img-error b{display:block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
 
   .vacio{
-    border:2px dashed #c9d6e0;border-radius:var(--radius);
+    border:2px dashed #c6d8cc;border-radius:var(--radius);
     padding:26px;text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:22px;
   }
-  .vacio code{background:#eef2f6;padding:2px 6px;border-radius:5px;font-size:.85em}
+  .vacio code{background:#e2ece5;padding:2px 6px;border-radius:5px;font-size:.85em}
 
   /* ---- reflexión / conclusiones ---- */
   .prosa{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -179,13 +185,13 @@
   .prosa ol li{margin-bottom:12px}
 
   footer{
-    border-top:1px solid var(--line);background:#fff;
+    border-top:1px solid var(--line);background:var(--paper);
     padding:22px 0;color:var(--muted);font-size:.78rem;text-align:center;
   }
   footer code{font-family:var(--mono);font-size:.9em;color:var(--accent)}
 
   .aviso{
-    background:#fff8e6;border-bottom:1px solid #f0dcae;color:#8a5a00;
+    background:#eef3fa;border-bottom:1px solid #cfe0f2;color:#274a73;
     font-size:.78rem;padding:7px 22px;text-align:center;
   }
 

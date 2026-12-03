@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/png" href="logos/Utp-logo.png" />
+<title>Portafolio Virtual de Evidencias de Aprendizaje — Gestión de Sistemas Operativos II</title>
+<style>
+  :root{
+    --ink:#10202b;
+    --muted:#5b6b78;
+    --line:#dde5ec;
+    --paper:#ffffff;
+    --bg:#f4f7f9;
+    --accent:#0d7a6f;
+    --accent-soft:#e6f4f2;
+    --warn:#b45309;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  h1,h2,h3,h4{line-height:1.25;margin:0 0 .4em}
+  p{margin:0 0 1em}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+  /* ---- barra superior ---- */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .inner{
+    max-width:980px;margin:0 auto;padding:10px 22px;
+    display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  }
+  .brand{font-weight:700;font-size:.9rem;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav{display:flex;gap:6px;flex-wrap:wrap;font-size:.8rem}
+  nav a{
+    text-decoration:none;color:var(--muted);
+    padding:4px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
+  }
+  nav a:hover{background:var(--accent-soft);color:var(--accent);border-color:#bfe3de}
+
+  /* ---- portada ---- */
+  .portada{
+    background:linear-gradient(180deg,#ffffff 0%,#fbfdfd 100%);
+    border-bottom:1px solid var(--line);
+    padding:24px 0 34px;
+  }
+  .portada .cabecera{
+    display:grid;
+    grid-template-columns:132px 1fr 132px;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .portada .cabecera img{
+    width:100%;
+    max-width:132px;
+    height:auto;
+    display:block;
+    object-fit:contain;
+  }
+  .portada .cabecera .logo-der{justify-self:end}
+  .portada .cabecera .texto{text-align:center}
+  .portada .cabecera .texto strong{
+    display:block;font-size:.84rem;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);max-width:34ch;margin:0 auto
+  }
+  @media (max-width:640px){
+    .portada .cabecera{grid-template-columns:90px 1fr 90px;gap:10px}
+    .portada .cabecera .texto strong{font-size:.6rem;letter-spacing:.08em}
+  }
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:700;margin:0 0 14px;
+  }
+  .portada h1{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;margin-bottom:.15em}
+  .portada .asignatura{font-size:1.05rem;color:var(--muted);margin-bottom:26px}
+  .ficha{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1px;background:var(--line);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;margin:0;
+  }
+  .ficha > div{background:var(--paper);padding:12px 16px}
+  .ficha dt{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .ficha dd{margin:0;font-weight:600;font-size:.94rem;word-break:break-word}
+
+  /* ---- secciones ---- */
+  main{padding-bottom:60px}
+  section{padding:44px 0 10px}
+  .sec-title{
+    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+    padding-bottom:10px;border-bottom:2px solid var(--accent);margin-bottom:22px;
+  }
+  .sec-title h2{margin:0;font-size:1.42rem;letter-spacing:-.01em}
+  .sec-title .num{font-family:var(--mono);font-size:.78rem;color:var(--accent);font-weight:700}
+  .modulo-desc{color:var(--muted);max-width:74ch;margin-bottom:24px}
+
+  /* ---- actividad ---- */
+  .act{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px 6px;
+    margin-bottom:22px;
+    box-shadow:0 1px 2px rgba(16,32,43,.04);
+  }
+  .act-head{border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:18px}
+  .act-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .pill{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--accent-soft);color:var(--accent);font-weight:700;
+    padding:3px 9px;border-radius:999px;
+  }
+  .pill.fecha{background:#eef2f6;color:var(--muted)}
+  .act-head h3{font-size:1.1rem;margin:0}
+
+  .bloque{margin-bottom:20px}
+  .bloque h4{
+    display:flex;align-items:center;gap:9px;
+    font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 6px;
+  }
+  .tag{
+    display:inline-grid;place-items:center;
+    width:20px;height:20px;flex:0 0 20px;
+    background:var(--ink);color:#fff;border-radius:6px;
+    font-family:var(--mono);font-size:.72rem;font-weight:700;
+    text-transform:none;letter-spacing:0;
+  }
+  .bloque p{margin:0;white-space:pre-line}
+
+  /* ---- capturas ---- */
+  .capturas{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,420px));
+    justify-content:center;gap:14px;margin-bottom:22px;
+  }
+  .capturas figure{
+    margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fafcfd;
+    display:flex;flex-direction:column;
+  }
+  .capturas img{
+    display:block;width:100%;height:230px;object-fit:contain;
+    background:#f0f4f7;cursor:zoom-in;
+  }
+  .capturas figcaption{
+    font-size:.8rem;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line);background:#fff;
+    flex:1;display:flex;align-items:center;
+  }
+  .img-error{
+    display:grid;place-items:center;gap:6px;text-align:center;
+    padding:26px 12px;color:var(--warn);font-family:var(--mono);font-size:.74rem;
+    background:repeating-linear-gradient(45deg,#fdf6ec,#fdf6ec 10px,#fbf1e2 10px,#fbf1e2 20px);
+  }
+  .img-error b{display:block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+
+  .vacio{
+    border:2px dashed #c9d6e0;border-radius:var(--radius);
+    padding:26px;text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:22px;
+  }
+  .vacio code{background:#eef2f6;padding:2px 6px;border-radius:5px;font-size:.85em}
+
+  /* ---- reflexión / conclusiones ---- */
+  .prosa{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .prosa p{white-space:pre-line}
+  .prosa ol{margin:0;padding-left:22px}
+  .prosa ol li{margin-bottom:12px}
+
+  footer{
+    border-top:1px solid var(--line);background:#fff;
+    padding:22px 0;color:var(--muted);font-size:.78rem;text-align:center;
+  }
+  footer code{font-family:var(--mono);font-size:.9em;color:var(--accent)}
+
+  .aviso{
+    background:#fff8e6;border-bottom:1px solid #f0dcae;color:#8a5a00;
+    font-size:.78rem;padding:7px 22px;text-align:center;
+  }
+
+  /* ---- lightbox ---- */
+  .lb{
+    position:fixed;inset:0;background:rgba(8,18,25,.9);display:none;
+    place-items:center;z-index:50;padding:24px;cursor:zoom-out;
+  }
+  .lb.on{display:grid}
+  .lb img{max-width:100%;max-height:90vh;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+
+  @media (max-width:640px){
+    .act{padding:18px 16px 2px}
+    .portada{padding:34px 0 26px}
+  }
+
+  /* ---- impresión / PDF ---- */
+  @media print{
+    .topbar,.aviso,.lb{display:none!important}
+    body{background:#fff}
+    .act,.prosa,.ficha{box-shadow:none;break-inside:avoid}
+    .act{page-break-inside:avoid}
+    section{padding:18px 0}
+  }
+</style>
+</head>
+<body>
+
+
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="#portada">GSO <span>II</span> · Portafolio</a>
+    <nav id="nav"></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Portafolio Virtual de Evidencias de Aprendizaje · Gestión de Sistemas Operativos II · <span id="anio"></span></p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><img alt="Captura ampliada" /></div>
+
+<script src="data.js" charset="utf-8"></script>
+<script>
+(function () {
+  "use strict";
+
+  const esc = (s) =>
+    String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const has = (v) => v != null && String(v).trim() !== "" && (!Array.isArray(v) || v.length > 0);
+
+  const texto = (v, vacio) =>
+    has(v) ? esc(v) : '<span style="color:#b45309">' + esc(vacio || "Pendiente de redactar") + "</span>";
+
+  const app = document.getElementById("app");
+  const nav = document.getElementById("nav");
+  const P = PERFIL || {};
+
+  /* ---------- portada ---------- */
+  const ficha = [
+    ["Estudiante", P.estudiante || "Nombre completo"],
+    ["Cédula", P.cedula || "000-000000-0000A"],
+    ["Docente", P.docente || "Nombre del docente"],
+    ["Carrera", P.carrera || "Carrera"],
+    ["Centro regional", P.centro || "Centro regional"],
+    ["Semestre / año", P.semestre || "Semestre · Año"],
+    
+  ]
+    .map(
+      ([k, v]) =>
+        '<div><dt>' + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>"
+    )
+    .join("");
+
+  /* ---------- tarjeta de actividad (A–G) ---------- */
+  function actividadHtml(a, idx) {
+    const caps = (a.capturas || []).filter(function (c) {
+      return c && c.archivo;
+    });
+
+    const capsHtml = caps.length
+      ? '<div class="capturas">' +
+        caps
+          .map(function (c, ci) {
+            const pie = c.pie || "Captura " + (ci + 1);
+            return (
+              "<figure>" +
+              '<img src="' + esc(c.archivo) + '" alt="' + esc(pie) + '" loading="lazy" data-src="' + esc(c.archivo) + '">' +
+              "<figcaption>" + esc(pie) + "</figcaption>" +
+              "</figure>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : '<div class="vacio">Sin capturas. Guarda las imágenes en la carpeta <code>img/</code> y decláralas en <code>capturas</code>.</div>';
+
+    return (
+      '<article class="act">' +
+      '<div class="act-head">' +
+      '<div class="act-meta">' +
+      '<span class="pill">Actividad ' + String(idx + 1).padStart(2, "0") + "</span>" +
+      '<span class="pill fecha">' + esc(a.fecha || "fecha pendiente") + "</span>" +
+      "</div>" +
+      "<h3>" + texto(a.nombre, "Nombre de la actividad pendiente") + "</h3>" +
+      "</div>" +
+      '<div class="bloque"><h4><span class="tag">C</span>Objetivo</h4><p>' + texto(a.objetivo) + "</p></div>" +
+      '<div class="bloque"><h4><span class="tag">D</span>Descripción de la actividad</h4><p>' + texto(a.descripcion) + "</p></div>" +
+      '<div class="bloque"><h4><span class="tag">E</span>Capturas de pantalla</h4>' + capsHtml + "</div>" +
+      '<div class="bloque"><h4><span class="tag">F</span>Resumen de lo aprendido</h4><p>' + texto(a.aprendido) + "</p></div>" +
+      '<div class="bloque"><h4><span class="tag">G</span>Dificultades y soluciones</h4><p>' + texto(a.dificultades) + "</p></div>" +
+      "</article>"
+    );
+  }
+
+  let html =
+    '<section class="portada" id="portada"><div class="wrap">' +
+    '<div class="cabecera">' +
+    '<img src="logos/Fisc.png" alt="Logo de la facultad">' +
+    '<div class="texto"><strong>' + esc(P.universidad || "Universidad") + " · " + esc(P.centro || "Centro regional") + "</strong></div>" +
+    '<img class="logo-der" src="logos/Utp-logo.png" alt="Logo de la universidad">' +
+    "</div>" +
+    "<h1>" + esc(P.titulo || "Portafolio Virtual de Evidencias de Aprendizaje") + "</h1>" +
+    '<p class="asignatura">' + esc(P.asignatura || "Gestión de Sistemas Operativos II") + " · " + esc(P.facultad || "Facultad") + "</p>" +
+    '<dl class="ficha">' + ficha + "</dl>" +
+    "</div></section>";
+
+  /* ---------- introducción ---------- */
+  const intro = (INTRODUCCION && INTRODUCCION.parrafos) || [];
+  html +=
+    '<section id="introduccion"><div class="wrap">' +
+    '<div class="sec-title"><span class="num">01</span><h2>Introducción</h2></div>' +
+    '<div class="prosa">' +
+    (intro.length
+      ? intro.map((t) => "<p>" + esc(t) + "</p>").join("")
+      : '<p style="color:#b45309">Pendiente: redacta la introducción en <code>data.js</code>.</p>') +
+    "</div></div></section>";
+
+  /* ---------- módulos ---------- */
+  const modulos = MODULOS || [];
+  let totalAct = 0;
+
+  html +=
+    '<section id="desarrollo"><div class="wrap">' +
+    '<div class="sec-title"><span class="num">02</span><h2>Desarrollo de las actividades</h2></div>' +
+    '<p class="modulo-desc">Actividades organizadas por módulo y en orden cronológico. Los exámenes parciales quedan excluidos según las indicaciones de la asignatura.</p>' +
+    "</div></section>";
+
+  modulos.forEach(function (m, mi) {
+    const acts = m.actividades || [];
+    totalAct += acts.length;
+
+    html +=
+      '<section class="modulo" id="' + esc(m.id || "mod" + (mi + 1)) + '"><div class="wrap">' +
+      '<div class="sec-title"><span class="num">Módulo ' + esc(m.numero || mi + 1) + "</span><h2>" + esc(m.titulo || "") + "</h2></div>" +
+      (m.descripcion ? '<p class="modulo-desc">' + esc(m.descripcion) + "</p>" : "");
+
+    if (!acts.length) {
+      html +=
+        '<div class="vacio">Sin actividades registradas todavía.<br>Agrega objetos al arreglo <code>actividades</code> del Módulo ' +
+        esc(m.numero || mi + 1) + " en <code>data.js</code>.</div>";
+    }
+
+    acts.forEach(function (a, ai) {
+      html += actividadHtml(a, ai);
+    });
+
+    html += "</div></section>";
+  });
+
+  /* ---------- proyecto final ---------- */
+  const proy = PROYECTO || {};
+  const proyActs = proy.actividades || [];
+  totalAct += proyActs.length;
+
+  html +=
+    '<section id="proyecto"><div class="wrap">' +
+    '<div class="sec-title"><span class="num">03</span><h2>' + esc(proy.titulo || "Proyecto final") + "</h2></div>" +
+    (proy.descripcion ? '<p class="modulo-desc">' + esc(proy.descripcion) + "</p>" : "");
+
+  if (proyActs.length) {
+    proyActs.forEach(function (a, ai) {
+      html += actividadHtml(a, ai);
+    });
+  } else {
+    html += '<div class="vacio">Sin contenido. Agrega el arreglo <code>actividades</code> dentro de <code>PROYECTO</code> en <code>data.js</code>.</div>';
+  }
+
+  html += "</div></section>";
+
+  /* ---------- reflexión ---------- */
+  const reflex = (REFLEXION && REFLEXION.parrafos) || [];
+  html +=
+    '<section id="reflexion"><div class="wrap">' +
+    '<div class="sec-title"><span class="num">04</span><h2>Reflexión final del semestre</h2></div>' +
+    '<div class="prosa">' +
+    (reflex.length
+      ? reflex.map((t) => "<p>" + esc(t) + "</p>").join("")
+      : '<p style="color:#b45309">Pendiente: redacta la reflexión (mínimo una página) en <code>data.js</code>.</p>') +
+    "</div></div></section>";
+
+  /* ---------- conclusiones ---------- */
+  const concl = (CONCLUSIONES && CONCLUSIONES.items) || [];
+  html +=
+    '<section id="conclusiones"><div class="wrap">' +
+    '<div class="sec-title"><span class="num">05</span><h2>Conclusiones</h2></div>' +
+    '<div class="prosa">' +
+    (concl.length
+      ? "<ol>" + concl.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ol>"
+      : '<p style="color:#b45309">Pendiente: escribe al menos tres conclusiones en <code>data.js</code>.</p>') +
+    "</div></div></section>";
+
+  app.innerHTML = html;
+
+  /* ---------- navegación ---------- */
+  const enlaces = [
+    
+    ["#introduccion", "Introducción"]
+  ]
+    .concat(modulos.map((m, i) => ["#" + (m.id || "mod" + (i + 1)), "Mód. " + (m.numero || i + 1)]))
+    .concat([
+      ["#proyecto", "Proyecto final"],
+      ["#reflexion", "Reflexión"],
+      ["#conclusiones", "Conclusiones"]
+    ]);
+
+  nav.innerHTML = enlaces
+    .map(([h, t]) => '<a href="' + esc(h) + '">' + esc(t) + "</a>")
+    .join("");
+
+  /* ---------- imágenes rotas ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("img[data-src]"), function (img) {
+    img.addEventListener("error", function () {
+      const box = document.createElement("div");
+      box.className = "img-error";
+      box.innerHTML =
+        "<div><b>Imagen no encontrada</b>" + esc(img.getAttribute("data-src")) + "</div>" +
+        "<div>Revisa que el archivo esté dentro de la carpeta img/</div>";
+      img.replaceWith(box);
+    });
+  });
+
+  /* ---------- lightbox ---------- */
+  const lb = document.getElementById("lb");
+  const lbImg = lb.querySelector("img");
+  document.addEventListener("click", function (e) {
+    const t = e.target;
+    if (t.tagName === "IMG" && t.hasAttribute("data-src")) {
+      lbImg.src = t.getAttribute("data-src");
+      lb.classList.add("on");
+    } else if (lb.classList.contains("on")) {
+      lb.classList.remove("on");
+      lbImg.removeAttribute("src");
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      lb.classList.remove("on");
+      lbImg.removeAttribute("src");
+    }
+  });
+
+  document.getElementById("anio").textContent = (P.semestre || "") + " · " + totalAct + " actividades documentadas";
+})();
+</script>
+</body>
+</html>
